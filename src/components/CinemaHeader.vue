@@ -18,6 +18,7 @@ const fullCinemaName = computed(
       </h1>
       <nav class="nav" aria-label="Navigation principale">
         <RouterLink to="/">Accueil</RouterLink>
+        <RouterLink to="/selection">Ma sélection</RouterLink>
         <RouterLink to="/acces">Accès</RouterLink>
       </nav>
     </div>

@@ -1,15 +1,35 @@
 <script setup>
+import { computed } from "vue";
+import { useRoute } from "vue-router";
+import { films } from "@/data/arena-lapraille.js";
+import { useSelectionStore } from "@/stores/selection";
 
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
-import { films } from '@/data/arena-lapraille.js'
-
-const route = useRoute()
+const route = useRoute();
 
 // L'URL fournit l'identifiant sous forme de texte, par exemple '5'.
 const film = computed(() => {
-    return films.find((item) => String(item.id) === route.params.id)
-})
+  return films.find((item) => String(item.id) === route.params.id);
+});
+
+const selectionStore = useSelectionStore();
+
+// Le bouton change de texte quand le film entre ou sort de la sélection
+const isSelected = computed(() => {
+  return selectionStore.selectedFilms.some(
+    (item) => item.id === film.value?.id,
+  );
+});
+
+function toggleSelection() {
+  const currentFilm = film.value;
+  if (!currentFilm) return;
+
+  if (isSelected.value) {
+    selectionStore.removeFilm(currentFilm.id);
+  } else {
+    selectionStore.addFilm(currentFilm);
+  }
+}
 </script>
 
 <template>
@@ -35,6 +55,12 @@ const film = computed(() => {
         </ul>
 
         <p class="film-detail__description">{{ film.description }}</p>
+
+        <button type="button" class="btn btn-primary" @click="toggleSelection">
+          {{
+            isSelected ? "Retirer de ma sélection" : "Ajouter à ma sélection"
+          }}
+        </button>
 
         <h3>Séances</h3>
         <ul class="seances">
